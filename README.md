@@ -1,4 +1,4 @@
-# py-vs-rust-agenticai
+# python-vs-rust-ai-agents-runtime-matters
 
 A head-to-head **runtime & NFR comparison** of the *same* multi-agent supervisor built twice:
 
