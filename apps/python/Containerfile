@@ -1,0 +1,10 @@
+FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY agent ./agent
+ENV AGENT_CONFIG=/app/config/agent.yaml
+ENV RUNTIME_CONFIG=/app/config/runtime.yaml
+ENV APP_PORT=8001
+EXPOSE 8001
+CMD ["sh", "-c", "uvicorn agent.server:app --host 0.0.0.0 --port ${APP_PORT}"]

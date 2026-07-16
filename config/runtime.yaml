@@ -1,0 +1,18 @@
+# Runtime/deployment knobs.
+mode: isolated              # isolated | realistic
+provider: mock              # mock | anthropic | azure_openai
+providers:
+  mock:
+    base_url: http://mock-llm:8090
+  anthropic:
+    base_url: https://api.anthropic.com
+    # API key via env ANTHROPIC_API_KEY at runtime
+  azure_openai:
+    base_url: ""            # set to your Azure endpoint in realistic mode
+    # key via env AZURE_OPENAI_API_KEY, deployment via AZURE_OPENAI_DEPLOYMENT
+float_tolerance: 1.0e-9     # abs tolerance for float-field equivalence
+server:
+  python_port: 8001
+  rust_port: 8002
+  metrics_python_port: 8001   # /metrics served on same port as app
+  metrics_rust_port: 8002

@@ -1,0 +1,33 @@
+{
+  "uid": "py-vs-rust",
+  "title": "Python vs Rust Agent Runtime",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "p95 step latency (s) by runtime",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "expr": "histogram_quantile(0.95, sum by (runtime, le) (rate(agent_step_seconds_bucket[1m])))", "legendFormat": "{{runtime}}" } ]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "request rate (req/s) by runtime",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "expr": "sum by (runtime) (rate(agent_requests_total[1m]))", "legendFormat": "{{runtime}}" } ]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "process RSS (bytes) by runtime",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "expr": "process_resident_memory_bytes{runtime=~\"python|rust\"}", "legendFormat": "{{runtime}}" } ]
+    },
+    {
+      "id": 4, "type": "timeseries", "title": "process CPU (cores) by runtime",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [ { "expr": "rate(process_cpu_seconds_total{runtime=~\"python|rust\"}[1m])", "legendFormat": "{{runtime}}" } ]
+    }
+  ]
+}

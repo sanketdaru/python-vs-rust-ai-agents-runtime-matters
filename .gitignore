@@ -1,0 +1,10 @@
+.env
+infra/**/data/
+**/__pycache__/
+*.pyc
+apps/rust/target/
+apps/python/.venv/
+bench/report/out/
+docs/RESULTS.md
+docs/assets/*.png
+.DS_Store

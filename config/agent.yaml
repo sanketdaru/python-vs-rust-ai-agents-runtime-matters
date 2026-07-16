@@ -1,0 +1,28 @@
+# Agent/DAG behavior — shared, identical for both runtimes (config level C).
+model: mock-model-v1            # logical model name; provider maps it in runtime.yaml
+prompts:
+  supervisor: |
+    You are a supervisor. Given the pre-processed chunks, decide which workers to run.
+    Always return both workers: research and analysis.
+  worker_a: |
+    You are a research worker. Use the DeepWiki tool to look up the repository named in the request.
+  worker_b: |
+    You are an analysis worker. Summarize the most relevant chunks for the request.
+  aggregate: |
+    Combine the research and analysis outputs into a single ranked answer.
+workers:
+  - id: research
+    kind: tool          # tool-calling worker
+  - id: analysis
+    kind: llm           # llm reasoning worker
+tools:
+  deepwiki:
+    endpoint: https://mcp.deepwiki.com/mcp
+    repo: modelcontextprotocol/servers   # fixed repo for deterministic realistic-mode calls
+thresholds:
+  dedup_similarity: 0.92    # cosine >= this => duplicate, drop
+  top_k: 5                  # keep top-K ranked findings
+workload:
+  num_docs: 8               # docs loaded by seed + processed per request
+  chunk_chars: 512          # chunk size in characters
+  vector_dim: 128           # embedding-like vector dimension

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "request_id", "runtime", "mode", "ranked_findings",
+               "research_summary", "analysis_summary", "step_metrics"],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "request_id": { "type": "string", "minLength": 1 },
+    "runtime": { "enum": ["python", "rust"] },
+    "mode": { "enum": ["isolated", "realistic"] },
+    "ranked_findings": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["chunk_id", "score", "source"],
+        "properties": {
+          "chunk_id": { "type": "integer", "minimum": 0 },
+          "score": { "type": "number" },
+          "source": { "enum": ["research", "analysis"] }
+        }
+      }
+    },
+    "research_summary": { "type": "string" },
+    "analysis_summary": { "type": "string" },
+    "step_metrics": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pre_ms", "supervisor_ms", "worker_a_ms", "worker_b_ms",
+                   "aggregate_ms", "post_ms", "total_ms"],
+      "properties": {
+        "pre_ms": { "type": "number" }, "supervisor_ms": { "type": "number" },
+        "worker_a_ms": { "type": "number" }, "worker_b_ms": { "type": "number" },
+        "aggregate_ms": { "type": "number" }, "post_ms": { "type": "number" },
+        "total_ms": { "type": "number" }
+      }
+    }
+  }
+}
